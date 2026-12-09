@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://salarycompare.pages.dev/sitemap.xml

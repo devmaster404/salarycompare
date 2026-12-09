@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salary Compare · What is that pay really worth?</title>
+<meta name="description" content="Compare salaries across 438 US states and metro areas after 2026 federal and state income tax, Social Security, Medicare and local prices.">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c2410c'/%3E%3Cpath d='M9 12h14l-4-4M23 20H9l4 4' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="sal.css">
+<script>try{var t=JSON.parse(localStorage.getItem('sal-theme'));if(t!==null)t?document.documentElement.dataset.theme=t:document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
+
+<meta name="google-site-verification" content="sSi2f7Q5ibkAN6V8vivxAe12Q7HSXTqWCLjLWDczuaM">
+<link rel="canonical" href="https://salarycompare.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Salary Compare">
+<meta property="og:title" content="Salary Compare · What is that pay really worth?">
+<meta property="og:description" content="Compare salaries across 438 US states and metro areas after 2026 federal and state income tax, Social Security, Medicare and local prices.">
+<meta property="og:url" content="https://salarycompare.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Salary Compare · What is that pay really worth?">
+<meta name="twitter:description" content="Compare salaries across 438 US states and metro areas after 2026 federal and state income tax, Social Security, Medicare and local prices.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Salary Compare","url":"https://salarycompare.pages.dev/","description":"Compare salaries across 438 US states and metro areas after 2026 federal and state income tax, Social Security, Medicare and local prices.","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap hdr-in">
+  <div class="hdr-brand">
+    <a class="logo" href="#top" aria-label="Salary Compare home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c2410c"/><path d="M9 12h14l-4-4M23 20H9l4 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Salary Compare</span></a>
+    <span class="hdr-date" id="hdrDate"></span>
+  </div>
+  <nav class="tabs" aria-label="Sections"><a class="tab" href="#top" aria-current="page">Compare</a><a class="tab" href="#breakdown">Breakdown</a><a class="tab" href="#rank">Where it goes furthest</a><a class="tab" href="#how">How it works</a></nav>
+  <div class="hdr-tools">
+    <button class="btn btn--sm btn--secondary" type="button" id="copyLink"><span>Copy link</span></button>
+    <button class="icon-btn" type="button" id="themeBtn" aria-label="Switch theme"></button>
+  </div>
+</div></header>
+
+<main id="main">
+  <section class="hero wrap" id="top">
+    <h1 class="t-display">Is that salary really more?</h1>
+    <form class="sal-form" id="form" aria-label="Compare two salaries" autocomplete="off">
+      <div class="search sal-row">
+        <span class="sal-tag">Now</span>
+        <span class="sal-cur" aria-hidden="true">$</span><label class="vh" for="aAmt">Current yearly salary</label><input id="aAmt" inputmode="decimal" value="90,000">
+        <span class="sal-word">in</span><label class="vh" for="aPlace">Current place</label><input id="aPlace" class="sal-place" list="places" value="Austin, TX" spellcheck="false">
+        <label class="vh" for="aSt">Taxed in state</label><select id="aSt" class="sal-st" hidden></select>
+      </div>
+      <div class="search sal-row">
+        <span class="sal-tag">Offer</span>
+        <span class="sal-cur" aria-hidden="true">$</span><label class="vh" for="bAmt">Offer salary, optional</label><input id="bAmt" inputmode="decimal" placeholder="any amount">
+        <span class="sal-word">in</span><label class="vh" for="bPlace">Offer place</label><input id="bPlace" class="sal-place" list="places" value="San Francisco, CA" spellcheck="false">
+        <label class="vh" for="bSt">Taxed in state</label><select id="bSt" class="sal-st" hidden></select>
+      </div>
+      <datalist id="places"></datalist>
+    </form>
+    <div class="sal-opts">
+      <div class="seg" role="group" aria-label="Filing status"><button type="button" data-f="s" aria-pressed="true">Single</button><button type="button" data-f="m" aria-pressed="false">Married, filing jointly</button></div>
+      <button type="button" class="btn btn--secondary btn--sm" id="swap">⇄ Swap</button>
+    </div>
+    <p class="hint small muted">438 US states and metro areas. 2026 federal and state income tax, Social Security, Medicare, and local prices from the Bureau of Economic Analysis.
+      <span class="hint-links"><button type="button" class="req-link" id="rand">Try a random move</button></span></p>
+    <p class="small sal-err" id="err" role="alert" hidden></p>
+  </section>
+
+  <section class="wrap sal-result">
+    <article class="sc sc--h sal-main" aria-live="polite">
+      <div class="sc-slot sc-slot--date"><span class="sd-m" id="rTop"></span><span class="sd-d" id="rBig"></span><span class="sd-e" id="rSub"></span></div>
+      <div class="sc-body">
+        <h2 class="sc-line" id="rLine"></h2>
+        <div class="sc-meta" id="rMeta"></div>
+        <div class="btn-row sal-actions"><button class="btn btn--sm" type="button" id="saveImg">Save as image</button><button class="btn btn--secondary btn--sm" type="button" id="copyLink2">Copy link</button></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap home-sec" id="breakdown">
+    <div class="sec-head"><div><h2 class="t-h3">Where every dollar goes</h2><p class="small muted">A year of pay in each place, side by side.</p></div>
+      <div class="seg" role="group" aria-label="Show amounts"><button type="button" data-p="1" aria-pressed="true">Yearly</button><button type="button" data-p="12" aria-pressed="false">Monthly</button><button type="button" data-p="26" aria-pressed="false">Every 2 weeks</button></div></div>
+    <div class="sal-cols" id="cols"></div>
+  </section>
+
+  <section class="wrap home-sec" id="rank">
+    <div class="sec-head"><div><h2 class="t-h3" id="rankTitle"></h2><p class="small muted" id="rankSub"></p></div>
+      <div class="seg" role="group" aria-label="Places"><button type="button" data-k="m" aria-pressed="true">Metro areas</button><button type="button" data-k="s" aria-pressed="false">States</button></div></div>
+    <div class="sal-rank-grid"><div class="panel"><h3 class="caps">Goes furthest</h3><ol class="sal-rank" id="best"></ol></div><div class="panel"><h3 class="caps">Goes least far</h3><ol class="sal-rank" id="worst"></ol></div></div>
+  </section>
+
+  <section class="section home-make" id="how"><div class="wrap make">
+    <div>
+      <h2 class="t-h2">How it works</h2>
+      <p class="lede">Your salary minus 2026 taxes gives take-home pay. Dividing by local prices shows what that take-home actually buys, so two places can be compared fairly.</p>
+      <ul class="perk-mini">
+        <li><span>✓</span><span><b>Federal tax.</b> 2026 brackets and standard deduction from the IRS.</span></li>
+        <li><span>✓</span><span><b>Payroll tax.</b> Social Security 6.2% up to $184,500 and Medicare 1.45%, plus 0.9% above $200,000 ($250,000 married).</span></li>
+        <li><span>✓</span><span><b>State tax.</b> 2026 brackets, standard deductions and exemptions for every state, from the Tax Foundation.</span></li>
+        <li><span>✓</span><span><b>Prices.</b> Regional Price Parities for 2024 from the Bureau of Economic Analysis, where 100 is the US average.</span></li>
+        <li><span>✓</span><span><b>Not included.</b> City income taxes (such as New York City's), 401(k) and other pre-tax savings, credits for children, and itemized deductions.</span></li>
+      </ul>
+    </div>
+    <article class="sc"><div class="sc-slot sc-slot--date"><span class="sd-m">Most expensive metro</span><span class="sd-d" id="topR"></span><span class="sd-e" id="topN"></span></div>
+      <div class="sc-body"><h3 class="sc-line" id="topLine"></h3><div class="sc-meta"><span>Source: BEA Regional Price Parities, 2024</span></div></div></article>
+  </div></section>
+</main>
+
+<footer class="ftr"><div class="wrap">
+  <nav class="f-nav" aria-label="Footer"><a href="#top">Compare</a><a href="#breakdown">Breakdown</a><a href="#rank">Where it goes furthest</a><a href="#how">How it works</a></nav>
+  <div class="f-row"><p class="f-meta">Estimates for wage income only, using 2026 federal and state tax rules and 2024 price levels. A guide, not tax advice. Nothing you type leaves your browser.</p>
+    <button class="rtx" type="button" id="rtxBtn">Made by RTX Studios</button></div>
+</div></footer>
+
+<div class="modal" id="studio" hidden><div class="modal-bg" data-close></div>
+  <div class="modal-card studio-card" role="dialog" aria-modal="true" aria-labelledby="studioT" tabindex="-1">
+    <button class="m-close icon-btn" type="button" data-close aria-label="Close">✕</button>
+    <div class="studio-top"><img class="avatar" id="avatar" src="profile.jpg" alt="RTX Studios profile picture" width="112" height="112"><div><p class="caps">Designer and developer</p><h2 class="h1" id="studioT">RTX Studios</h2></div></div>
+    <div class="studio-body">
+      <div><h3 class="h3">About me</h3><p class="muted" style="margin-top:var(--s2)">I design and build small, fast web tools with a calm, editorial look: warm neutrals, sharp type and no clutter. Everything I make works on any screen, needs no sign-in, and is built to be clear at a glance.</p></div>
+      <div><h3 class="h3" style="margin-bottom:var(--s3)">Other sites I've designed</h3><div class="grid" style="gap:var(--s3)" id="sites"></div></div>
+    </div>
+  </div></div>
+<div class="toasts" role="status" aria-live="polite" id="toasts"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
