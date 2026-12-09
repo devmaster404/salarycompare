@@ -1,0 +1,17 @@
+name: Deploy
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+concurrency: { group: deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, deployments: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: rsync -a --exclude=.git --exclude=.github --exclude=_site --exclude=node_modules --exclude='*.md' --exclude='package*.json' --exclude='*test*.mjs' --exclude=build-engine.mjs --exclude=.gitignore ./ _site/
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=salarycompare --branch=main
